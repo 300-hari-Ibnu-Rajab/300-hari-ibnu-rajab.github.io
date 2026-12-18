@@ -1,26 +1,37 @@
-# 300 Hari Bersama Ibnu Rajab: simulasi web app
+# 300 Hari Bersama Ibnu Rajab: web app (prototipe internal)
 
-Simulasi statis (HTML + JavaScript, tanpa server). Isi = draf murajaah v5, pelengkap Ibnul Qayyim/Ibnul Jauzi, dan redaksi "Pesan dari Renungan Hari Ini" revisi 11 Des 2026. Semua masih draf.
+Web app statis (HTML + JavaScript, tanpa server), di-host di GitHub Pages.
+**Status: internal. Jangan dibagikan ke luar.** Isi masih draf murajaah v5, terjemah Kemenag menunggu izin.
 
-## Isi folder
-- `index.html`: halaman dan gaya
-- `app.js`: logika tiga layar (Beranda, Baca, Pekan), penyimpanan progres, milestone
-- `data.js`: data 300 hari (ayat, terjemah Kemenag, kutipan, renungan, pesan, pelengkap)
-- `.nojekyll`: supaya GitHub Pages menyajikan file apa adanya
+## Alamat
+- Tampilan baru (Living Editorial, 18 Des 2026): `/`
+- Tampilan lama untuk pembanding: `/v1.html` (memakai data yang sama dan progres yang sama)
 
-## Coba di komputer (tanpa GitHub)
-Buka `index.html` dengan klik dua kali. Progres tersimpan di browser tersebut.
+## File
+| File | Isi |
+|---|---|
+| `index.html` | Design tokens (warna, tipografi, spasi, radius, gerak), komponen, tema terang/malam |
+| `app.js` | Layar Beranda, Baca, Pekan, Simpanan; progres, catatan pribadi, mode malam |
+| `data.js` | 300 hari: ayat, terjemah Kemenag, kutipan, sumber, `pv` pembuka Beranda, `ps` renungan utuh (v2, disetujui Ustadz), `rf` "Bawa Hari Ini", pelengkap |
+| `v1.html`, `app-v1.js` | Tampilan sebelum 18 Des 2026 |
 
-## Taruh di GitHub Pages
-1. Buat repo baru di github.com (tombol New). Untuk akun GitHub Free, Pages hanya bisa dari repo **publik**.
-2. Di halaman repo: Add file > Upload files. Seret keempat file (`index.html`, `app.js`, `data.js`, `README.md`) **dan** `.nojekyll` bila terlihat, lalu Commit changes. Jangan memakai terminal di folder home.
-3. Settings > Pages > Source: Deploy from a branch > Branch: `main`, folder `/ (root)` > Save.
-4. Tunggu ±1–2 menit; alamat tampil di halaman yang sama (bentuk `https://<nama-akun>.github.io/<nama-repo>/`).
+## Alur konten
+Beranda: pembuka (memancing) → Baca: ayat & kutipan Ibnu Rajab (dalil) → Renungan utuh → Bawa Hari Ini → Catatan Pribadi.
 
-## Penting sebelum dibagikan
-- Situs Pages bisa dibuka siapa pun yang tahu alamatnya, walaupun repo-nya privat (menurut dokumentasi GitHub, kecuali paket Enterprise Cloud).
-- Isinya memuat terjemah ayat Kemenag (izin sedang diurus) dan draf yang belum disetujui Ustadz. Halaman ini sudah memakai `noindex` dan banner draf, tetapi itu bukan pengaman akses.
-- Teks religius (toast selesai, milestone, pekan selesai) berasal dari dokumen review UX, bukan Ustadz. Di `app.js` bagian `CONFIG`: `religius: false` memakai teks netral; `bannerDraf: false` menghilangkan banner.
+## Penyimpanan (semua di perangkat pengguna, tidak dikirim ke mana pun)
+- `ibnurajab300_v1`: hari selesai, simpanan, ukuran teks (dipakai bersama `/v1.html`)
+- `ibnurajab300_v1_notes`: catatan pribadi
+- `ibnurajab300_v1_prefs`: tema, kunjungan terakhir, hari terakhir dibuka
 
-## Menguji di ponsel
-Buka alamat Pages di ponsel. Hal yang perlu dicek: navigasi bawah, Tandai selesai lalu muat ulang (progres harus bertahan), Pelengkap bisa dilipat, tombol "Kembali ke Hari Ini", ukuran teks A−/A+, Hari 58 (ayat panjang).
+## Pengaturan (`app.js`, bagian CONFIG)
+- `religius`: teks toast/pencapaian bernuansa religius (draf UX, menunggu persetujuan Ustadz)
+- `bannerDraf`: banner "prototipe internal"
+- `aksenPekan`: warna aksen per tema pekanan (hanya label dan titik penanda)
+
+## Memperbarui
+Upload file yang berubah lewat *Add file > Upload files*. Setelah mengubah `data.js` atau `app.js`, naikkan penanda versi `?v=...` di `index.html` agar browser tidak memakai cache lama.
+
+## Panduan uji (5–8 orang, ±15 menit)
+Tugas: (1) temukan renungan hari ini; (2) baca sampai "Bawa Hari Ini"; (3) temukan sumber kutipan; (4) simpan bacaan; (5) tulis catatan singkat; (6) tandai selesai; (7) buka daftar pekan lalu kembali ke bacaan; (8) coba mode malam.
+Tanyakan: nyaman dibaca? ada bagian yang terasa seperti dashboard? bisa membedakan ayat, kutipan, dan renungan? ingin lanjut membaca?
+Catat: di mana pengguna ragu, salah ketuk, atau berhenti membaca.
