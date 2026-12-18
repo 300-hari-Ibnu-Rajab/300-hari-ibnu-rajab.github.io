@@ -72,7 +72,7 @@
   function accIdx(theme) { return CONFIG.aksenPekan ? (ACCENT[theme] || 0) : 0; }
   function accentOf(theme) { var i = accIdx(theme); return S.theme === 'dark' ? ACC_D[i] : ACC_L[i]; }
   function tintOf(theme) { var i = accIdx(theme); return S.theme === 'dark' ? TINT_D[i] : TINT_L[i]; }
-  function accStyle(theme) { return ' style="--accent:' + accentOf(theme) + ';--accent-tint:' + tintOf(theme) + '"'; }
+  function accStyle(theme) { return ' style="--accent:' + accentOf(theme) + ';--accent-tint:' + tintOf(theme) + ';--accent-lt:' + ACC_D[accIdx(theme)] + '"'; }
   function weekOf(n) { return W[n - 1]; }
   function route() {
     var h = (location.hash || '').replace(/^#\/?/, '');
@@ -116,8 +116,10 @@
     home: svg('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'),
     book: svg('<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>'),
     list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
+    botan: '<svg class="botan" aria-hidden="true" viewBox="0 0 100 124" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M50 122 Q56 70 60 6"/><path d="M52 112 q -13 -2 -26 -18 q 16 -1 26 18"/><path d="M52 108 q 13 -2 26 -18 q -16 -1 -26 18"/><path d="M53 99 q -12 -2 -24 -17 q 15 -1 24 17"/><path d="M53 95 q 12 -2 24 -17 q -15 -1 -24 17"/><path d="M54 86 q -11 -2 -22 -16 q 13 -1 22 16"/><path d="M54 82 q 11 -2 22 -16 q -13 -1 -22 16"/><path d="M55 73 q -10 -2 -21 -14 q 12 -1 21 14"/><path d="M55 69 q 10 -2 21 -14 q -12 -1 -21 14"/><path d="M56 60 q -9 -2 -19 -13 q 11 -1 19 13"/><path d="M56 56 q 9 -2 19 -13 q -11 -1 -19 13"/><path d="M56 47 q -8 -2 -17 -12 q 10 -1 17 12"/><path d="M56 43 q 8 -2 17 -12 q -10 -1 -17 12"/><path d="M57 34 q -8 -2 -15 -11 q 9 -1 15 11"/><path d="M57 30 q 8 -2 15 -11 q -9 -1 -15 11"/><path d="M58 21 q -7 -2 -13 -9 q 8 -1 13 9"/><path d="M58 17 q 7 -2 13 -9 q -8 -1 -13 9"/><path d="M60 6 q 3 -5 6 -4"/></svg>',
     motif: '<svg class="motif" aria-hidden="true" width="150" height="150" viewBox="0 0 150 150"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="75" cy="75" r="60"/><rect x="33" y="33" width="84" height="84"/><rect x="33" y="33" width="84" height="84" transform="rotate(45 75 75)"/><circle cx="75" cy="75" r="30"/></g></svg>'
   };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function themeBtn() { return '<button class="icon-btn" data-act="theme" aria-label="' + (S.theme === 'dark' ? 'Gunakan tampilan terang' : 'Gunakan tampilan malam') + '">' + (S.theme === 'dark' ? I.sun : I.moon) + '</button>'; }
   function progressBar(n, label) {
     var pct = n / 300 * 100, from = S.pct === null ? pct : S.pct;
@@ -136,15 +138,15 @@
     if (!all) {
       var cont = S.lastOpen === c && n > 0;
       var cta = n === 0 ? 'Mulai Hari 1' : (cont ? 'Lanjutkan Membaca' : 'Baca Renungan');
-      h += '<article class="feature"' + accStyle(x.t) + '>' + I.motif +
-        '<p class="eyebrow">Renungan Hari Ini</p>' +
-        '<p style="margin:12px 0 0"><span class="chip">Hari ' + x.d + ' · Pekan ' + x.w + '</span><span class="meta" style="display:inline;margin-left:8px">' + e(x.t) + '</span></p>' +
+      h += '<article class="feature"' + accStyle(x.t) + '>' + I.botan +
+        '<div class="hero-top"><span class="hero-num" aria-hidden="true">' + (x.d < 10 ? pad2(x.d) : x.d) + '</span><div class="hero-lab"><p class="eyebrow">Renungan Hari Ini</p><p class="meta" style="margin-top:4px">Hari ' + x.d + ' · Pekan ' + x.w + '</p></div></div>' +
+        '<p class="hero-theme">' + e(x.t) + '</p>' +
         '<h2 class="display">' + e(cap(x.p)) + '</h2>' +
         (x.pv ? '<p class="lead">' + e(x.pv) + (/[?!]$/.test(x.pv) ? '' : ' …') + '</p>' : '') +
         '<p class="meta" style="margin-top:12px">' + e(x.r) + '</p>' +
         '<button class="btn" data-act="readcur">' + cta + ' ' + I.arrow + '</button></article>';
     } else {
-      h += '<article class="feature">' + I.motif + '<p class="eyebrow">Perjalanan Selesai</p><h2 class="display">Seluruh 300 hari telah dilalui.</h2>' +
+      h += '<article class="feature">' + I.botan + '<p class="eyebrow">Perjalanan Selesai</p><h2 class="display">Seluruh 300 hari telah dilalui.</h2>' +
         '<p class="lead">' + (CONFIG.religius ? 'Alhamdulillah. Satu perjalanan telah selesai; belajar, memahami, dan mengamalkan ilmu terus berlanjut.' : 'Renungan tetap bisa dibaca ulang kapan saja.') + '</p>' +
         '<button class="btn" data-act="reread">Baca Ulang dari Hari 1 ' + I.arrow + '</button></article>';
     }
@@ -243,7 +245,7 @@
       var isDone = k === total, isCur = !isDone && c >= w.from && c <= w.to, open = S.openWeek === w.n;
       var status = isDone ? 'Selesai' : (isCur ? 'Sedang dibaca · ' + k + '/' + total : (k > 0 ? k + '/' + total + ' selesai' : 'Belum dibaca'));
       h += '<div class="week" id="pekan-' + w.n + '" data-open="' + open + '"' + accStyle(w.themes[0]) + '><button data-act="week" data-n="' + w.n + '" aria-expanded="' + open + '">' +
-        '<span class="dot" aria-hidden="true"></span><span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px"><span><span class="chip">Pekan ' + w.n + '</span><span class="meta" style="display:inline;margin-left:8px">Hari ' + w.from + '–' + w.to + '</span></span>' +
+        '<span class="dot" aria-hidden="true"></span><span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px"><span><span class="idx">Pekan ' + pad2(w.n) + '</span><span class="meta" style="display:inline;margin-left:10px">Hari ' + w.from + '–' + w.to + '</span></span>' +
         '<span class="serif" style="font-size:17px;font-weight:500;line-height:1.35">' + e(w.themes.join(' · ')) + '</span>' +
         '<span class="' + (isDone ? 'st-done' : (isCur ? 'st-cur' : 'st-todo')) + '" style="display:flex;align-items:center;gap:6px;font-size:13px">' + (isDone ? I.done(16) : (isCur ? I.cur(16) : I.todo(16))) + '<span>' + status + '</span></span></span>' + I.chev + '</button>';
       if (open) {

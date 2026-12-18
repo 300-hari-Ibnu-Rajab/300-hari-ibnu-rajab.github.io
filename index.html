@@ -16,7 +16,8 @@
   --bg:#FAF9F6; --surface:#FFFFFF; --warm:#F3F0E8; --primary-soft:#E8EEE8;
   --text:#252923; --text-2:#585E56; --text-3:#5C625A; --border:#E8E7E1; --border-2:#DAD7CD;
   --primary:#405343; --on-primary:#FFFFFF; --gold:#C5A56A; --success:#567B60; --danger:#9A2A2A;
-  --accent:#405343; --accent-tint:#E7EDE5; --track:#E3E0D6;
+  --accent:#405343; --accent-tint:#E7EDE5; --accent-lt:#A9C2AC;
+  --hero:#405343; --hero-fg:#FAF9F6; --hero-fg2:#D5DED2; --hero-fg3:#C3CFC0; --hero-btn:#2C3A2F; --track:#E3E0D6;
   /* Lapisan 2: warna editorial */
   --sage:#E7EDE5; --sand:#F0E8D9; --olive:#DDE1C8; --blue:#DCE5EA; --plum:#E7DDE3; --parch:#FFFCF5;
   /* Lapisan 3: semantik (selalu dipasangkan dengan teks/ikon) */
@@ -31,7 +32,8 @@
   --bg:#1C1B18; --surface:#24231F; --warm:#2A2824; --primary-soft:#2C332C;
   --text:#ECE8DF; --text-2:#B4AEA2; --text-3:#A9A397; --border:#36342F; --border-2:#45423B;
   --primary:#A9C2AC; --on-primary:#1C1B18; --gold:#B89A60; --success:#A9C2AC; --danger:#E59A9A;
-  --accent:#A9C2AC; --accent-tint:#2B342D; --track:#3A3833;
+  --accent:#A9C2AC; --accent-tint:#2B342D; --accent-lt:#A9C2AC;
+  --hero:#27312B; --hero-fg:#ECE8DF; --hero-fg2:#D5DED2; --hero-fg3:#C3CFC0; --hero-btn:#2C3A2F; --track:#3A3833;
   --sage:#2B342D; --sand:#2E2A22; --olive:#2E3124; --blue:#27323A; --plum:#342B33; --parch:#262520;
   --st-done:#A9C2AC; --info-bg:#27323A; --info-fg:#A9C5D3; --warn-bg:#3A3220; --warn-fg:#E3CD8E; --toast-bg:#ECE8DF; --toast-fg:#1C1B18;
   color-scheme:dark;
@@ -175,6 +177,22 @@ main{flex:1 1 auto;padding:var(--s4) 22px var(--s7)}
 .backup .btn{flex:1 1 0;min-height:46px;font-size:15px;font-weight:500}
 .backup input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
+
+/* ===== Hero Beranda: blok hijau tua, angka besar, garis tanaman (18 Des 2026) ===== */
+.feature{background:var(--hero);color:var(--hero-fg);border-top:4px solid var(--accent-lt);padding:26px 24px 28px}
+.feature .motif{display:none}
+.feature .eyebrow,.feature .meta{color:var(--hero-fg3)}
+.feature .display{color:var(--hero-fg);font-size:30px}
+.feature .lead{color:var(--hero-fg2)}
+.feature .btn{background:var(--hero-fg);color:var(--hero-btn)}
+.hero-top{position:relative;display:flex;align-items:flex-end;gap:16px}
+.hero-num{font:500 68px/.88 var(--f-serif);letter-spacing:-.02em;color:var(--hero-fg)}
+.hero-lab{padding-bottom:4px}
+.hero-theme{margin:16px 0 0;font:600 11.5px/1.4 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--hero-fg3)}
+.feature .display{margin-top:var(--s2)}
+.botan{position:absolute;right:-14px;top:-6px;width:96px;height:auto;color:var(--hero-fg);opacity:.16;pointer-events:none}
+.idx{font:600 11.5px/1.4 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
 /* ===== Navigasi & lain-lain ===== */
 .banner{background:var(--warn-bg);color:var(--warn-fg);border-bottom:1px solid var(--border-2);padding:8px 16px;font-size:12.5px;line-height:1.5}
 .tabbar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom)}
@@ -201,7 +219,7 @@ main{flex:1 1 auto;padding:var(--s4) 22px var(--s7)}
 <div id="shell"><div id="app"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Halaman ini memerlukan JavaScript.</noscript>
-<script src="data.js?v=20261218d"></script>
-<script src="app.js?v=20261218d"></script>
+<script src="data.js?v=20261218e"></script>
+<script src="app.js?v=20261218e"></script>
 </body>
 </html>
