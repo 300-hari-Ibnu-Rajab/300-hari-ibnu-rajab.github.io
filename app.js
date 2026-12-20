@@ -177,7 +177,7 @@
   function read(dn) {
     var x = D[dn - 1], z = S.size, isDone = !!S.done[dn], isSaved = !!S.saved[dn], fx = S.fx; S.fx = null;
     var ayLen = (x.a || '').length;
-    var ayAdj = Math.round(AYAT[z] * (ayLen > 450 ? 0.88 : (ayLen > 220 ? 0.94 : 1)));
+    var ayAdj = Math.round(AYAT[z] * (ayLen > 450 ? 0.88 : (ayLen > 220 ? 0.94 : (ayLen <= 45 ? 1.12 : 1))));
     var body = BODY[z], qs = QUOTE[z];
     var backLbl = S.from === 'weeks' ? 'Pekan' : (S.from === 'saved' ? 'Simpanan' : 'Beranda');
     var h = '<div class="read-bar"><button class="ghost" data-act="back" aria-label="Kembali ke ' + backLbl + '">' + I.back + '<span>' + backLbl + '</span></button>' +
