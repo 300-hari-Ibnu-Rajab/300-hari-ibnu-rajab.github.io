@@ -177,7 +177,7 @@
   function read(dn) {
     var x = D[dn - 1], z = S.size, isDone = !!S.done[dn], isSaved = !!S.saved[dn], fx = S.fx; S.fx = null;
     var ayLen = (x.a || '').length;
-    var ayAdj = Math.round(AYAT[z] * (ayLen > 450 ? 0.88 : (ayLen > 220 ? 0.94 : (ayLen <= 45 ? 1.12 : 1))));
+    var ayAdj = Math.round(AYAT[z] * (ayLen > 450 ? 0.84 : (ayLen > 220 ? 0.88 : (ayLen > 150 ? 0.92 : (ayLen <= 45 ? 1.12 : 1)))));
     var body = BODY[z], qs = QUOTE[z];
     var backLbl = S.from === 'weeks' ? 'Pekan' : (S.from === 'saved' ? 'Simpanan' : 'Beranda');
     var h = '<div class="read-bar"><button class="ghost" data-act="back" aria-label="Kembali ke ' + backLbl + '">' + I.back + '<span>' + backLbl + '</span></button>' +
@@ -185,7 +185,7 @@
     h += '<article' + accStyle(x.t) + '>' +
       '<header class="read-head"><p style="margin:0"><span class="chip">Hari ' + x.d + ' · Pekan ' + x.w + '</span></p><h1 class="display">' + e(cap(x.p)) + '</h1><p class="meta">' + e(x.t) + '</p></header>' +
       '<section class="scripture" aria-label="Ayat Al-Qur\'an"><p class="label">' + e(x.r) + '</p>' +
-      '<p class="ar' + (ayLen > 150 ? '' : ' center') + '" lang="ar" style="font-size:' + ayAdj + 'px;line-height:2.2">' + e(x.a) + '</p>' +
+      '<p class="ar' + (ayLen > 150 ? ' long' : ' center') + '" lang="ar" style="font-size:' + ayAdj + 'px;line-height:' + (ayLen > 150 ? '1.95' : '2.2') + '">' + e(x.a) + '</p>' +
       '<div class="tr"><h3>Terjemah ayat (Kemenag)</h3><p class="prose" style="font-size:' + body + 'px;line-height:1.8">' + e(x.tr) + '</p></div></section>' +
       '<section class="quote"><p class="eyebrow">Kutipan Ibnu Rajab</p><blockquote>' +
       '<p class="orig">Nukilan asli</p><p class="ar" lang="ar" style="font-size:' + qs + 'px;line-height:2.1">' + e(x.q) + '</p>' +
