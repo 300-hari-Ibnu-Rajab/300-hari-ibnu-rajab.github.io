@@ -189,7 +189,7 @@
       '<div class="tr"><h3>Terjemah ayat (Kemenag)</h3><p class="prose" style="font-size:' + body + 'px;line-height:1.8">' + e(x.tr) + '</p></div></section>' +
       '<section class="quote"><p class="eyebrow">Kutipan Ibnu Rajab</p><blockquote>' +
       '<p class="orig">Nukilan asli</p><p class="ar" lang="ar" style="font-size:' + qs + 'px;line-height:2.1">' + e(x.q) + '</p>' +
-      '<div><h3>Terjemah kutipan (draf)</h3><p class="prose" style="font-size:' + body + 'px;line-height:1.8">' + e(x.qt) + '</p></div></blockquote>' +
+      '<div><h3>Terjemah kutipan (draf)</h3><p class="prose" style="font-size:' + body + 'px;line-height:1.8">' + e(x.qt) + '</p></div>' + (x.qn ? '<p class="caption" style="margin-top:12px">' + e(x.qn) + '</p>' : '') + '</blockquote>' +
       (x.k === 'T' ? '<p class="note info" style="margin-top:16px">' + I.info + '<span>Kutipan ini dipasangkan dengan ayat berdasarkan kesamaan tema, bukan tafsir langsung Ibnu Rajab atas ayat ini.</span></p>' : '') +
       '<p class="source"><b>Sumber</b>' + e(cleanSrc(x.s)) + '</p></section>' +
       '<section class="reflection"><p class="eyebrow">Renungan</p><p class="caption">Draf penyusun, bukan ucapan Ibnu Rajab.</p>' +
