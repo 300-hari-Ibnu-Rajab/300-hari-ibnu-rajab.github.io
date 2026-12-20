@@ -172,6 +172,8 @@
     }
     return [ps];
   }
+  // Halaman tidak valid (negatif/0) berasal dari ekstraksi; disembunyikan di tampilan sampai diverifikasi.
+  function cleanSrc(s) { return String(s || '').replace(/,?\s*hlm\.?\s*(-\d+|0)(?!\d)/g, ''); }
   function read(dn) {
     var x = D[dn - 1], z = S.size, isDone = !!S.done[dn], isSaved = !!S.saved[dn], fx = S.fx; S.fx = null;
     var ayLen = (x.a || '').length;
@@ -183,13 +185,13 @@
     h += '<article' + accStyle(x.t) + '>' +
       '<header class="read-head"><p style="margin:0"><span class="chip">Hari ' + x.d + ' · Pekan ' + x.w + '</span></p><h1 class="display">' + e(cap(x.p)) + '</h1><p class="meta">' + e(x.t) + '</p></header>' +
       '<section class="scripture" aria-label="Ayat Al-Qur\'an"><p class="label">' + e(x.r) + '</p>' +
-      '<p class="ar' + (ayLen > 220 ? '' : ' center') + '" lang="ar" style="font-size:' + ayAdj + 'px;line-height:2.2">' + e(x.a) + '</p>' +
+      '<p class="ar' + (ayLen > 150 ? '' : ' center') + '" lang="ar" style="font-size:' + ayAdj + 'px;line-height:2.2">' + e(x.a) + '</p>' +
       '<div class="tr"><h3>Terjemah ayat (Kemenag)</h3><p class="prose" style="font-size:' + body + 'px;line-height:1.8">' + e(x.tr) + '</p></div></section>' +
       '<section class="quote"><p class="eyebrow">Kutipan Ibnu Rajab</p><blockquote>' +
       '<p class="orig">Nukilan asli</p><p class="ar" lang="ar" style="font-size:' + qs + 'px;line-height:2.1">' + e(x.q) + '</p>' +
       '<div><h3>Terjemah kutipan (draf)</h3><p class="prose" style="font-size:' + body + 'px;line-height:1.8">' + e(x.qt) + '</p></div></blockquote>' +
       (x.k === 'T' ? '<p class="note info" style="margin-top:16px">' + I.info + '<span>Kutipan ini dipasangkan dengan ayat berdasarkan kesamaan tema, bukan tafsir langsung Ibnu Rajab atas ayat ini.</span></p>' : '') +
-      '<p class="source"><b>Sumber</b>' + e(x.s) + '</p></section>' +
+      '<p class="source"><b>Sumber</b>' + e(cleanSrc(x.s)) + '</p></section>' +
       '<section class="reflection"><p class="eyebrow">Renungan</p><p class="caption">Draf penyusun, bukan ucapan Ibnu Rajab.</p>' +
       (function (pp) { return pp.map(function (p, i) { var hook = pp.length > 1 && i === 0; return '<p class="prose' + (hook ? ' hook' : '') + '" style="font-size:' + (hook ? body + 3 : body + 1) + 'px">' + e(p) + '</p>'; }).join(''); })(paragraphs(x)) + '</section>' +
       '<section class="carry"><hr class="rule-gold"><p class="eyebrow">Bawa Hari Ini</p><p class="serif">' + e(x.rf) + '</p></section>' +
@@ -226,7 +228,7 @@
       '</div><div style="flex:1 1 0">' +
       (dn < 300 ? '<button data-act="next" style="width:100%;text-align:right"><span class="dir">Berikutnya ›</span><span class="day">Hari ' + (dn + 1) + '</span></button>' : '') +
       '</div></nav>';
-    return '<main style="padding-top:6px">' + h + '</main>';
+    return '<div id="rprog" aria-hidden="true"><span></span></div><main style="padding-top:6px">' + h + '</main>';
   }
 
   // ===== Pekan =====
@@ -308,6 +310,7 @@
       S.pct = +bars[0].getAttribute('data-to');
     }
     if (S.undo) { var cb = document.querySelector('.confirm .btn'); if (cb) cb.focus(); }
+    readProg();
     if (r.screen === 'weeks' && S.restore) { window.scrollTo(0, S.ws || 0); S.restore = false; }
   }
 
@@ -413,6 +416,15 @@
     }
   });
   window.addEventListener('hashchange', function () { render(); });
+  // Progress bar baca (2px, tepi atas)
+  function readProg() {
+    var b = document.getElementById('rprog'); if (!b) return;
+    var de = document.documentElement, max = de.scrollHeight - de.clientHeight;
+    b.firstChild.style.width = (max > 0 ? Math.min(100, Math.max(0, de.scrollTop / max * 100)) : 0) + '%';
+  }
+  var rpT = 0;
+  window.addEventListener('scroll', function () { if (rpT) return; rpT = requestAnimationFrame(function () { rpT = 0; readProg(); }); }, { passive: true });
+  window.addEventListener('hashchange', function () { setTimeout(readProg, 50); });
 
   load();
   applyTheme();
